@@ -1,0 +1,75 @@
+/* Liquid glass layers (LiquidGlass.tsx). Ported from Arcbar's dock.css. */
+
+.lg-root {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Everything inside the glass is clipped to it; the shadows (below) aren't. */
+.lg-clip {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+}
+
+/* Drop shadow: soft at rest, deeper on hover. Two layers that crossfade, so
+   the GPU does it alone instead of repainting the lens every frame. */
+.lg-root::before,
+.lg-root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lg-root::before {
+  box-shadow: 0 10px 24px -10px rgba(10, 31, 61, 0.35);
+}
+.lg-root::after {
+  box-shadow: 0 18px 34px -12px rgba(10, 31, 61, 0.42);
+  opacity: 0;
+}
+.lg-root:hover::before,
+.lg-root:hover::after {
+  transition: opacity 700ms ease-out;
+}
+.lg-root:hover::before { opacity: 0; }
+.lg-root:hover::after { opacity: 1; }
+
+.lg-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Glisse's lens. */
+.lg-lens {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  /* No outlines: no rim highlight, no edge line. Frost and shadow shape it. */
+  --lg-rim-shine: 0;
+  --lg-edge: transparent;
+  --lg-glass-clear: rgb(255 255 255 / 0.04);
+  /* Bend, depth and split are set per lens from the Tune menu (LiquidGlass.tsx). */
+}
+
+.lg-content {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-root::before,
+  .lg-root::after {
+    transition: none;
+  }
+}
