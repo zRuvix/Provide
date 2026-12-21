@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight } from "reicon-react";
+import { AnimatedIcon } from "../../components/AnimatedIcon";
 import { Entrance } from "../../components/Entrance";
 import { SiteHeader } from "../../components/SiteChrome";
 import { LiquidGlass } from "../../components/glass/LiquidGlass";
+import { socialImage } from "../social-image";
 
 export const metadata: Metadata = {
   title: "Credits",
   description: "Illustration, type, icons, and glass effects used on the Provide portfolio.",
   alternates: { canonical: "/credits/" },
-  openGraph: { title: "Credits · Provide", url: "/credits/" },
+  openGraph: { title: "Credits · Provide", url: "/credits/", images: [socialImage] },
 };
 
 const credits = [
   {
-    name: "Wikipe-tan, reading and editing a page", category: "Illustration",
-    description: "Painted by David Revoy. Character designed by Kasuga, with the transparent background prepared by Megitsune-chan. This site uses a resized WebP and a cropped favicon.",
-    href: "https://commons.wikimedia.org/wiki/File:Wikipe-tan,_reading_and_editing_a_page_with_transparent_background.png", linkLabel: "View the original artwork and attribution",
-    license: { name: "CC BY-SA 4.0", href: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    name: "Hero portrait and sticker logo", category: "Illustration",
+    description: "AI-assisted artwork based on a reference supplied by Provide. The original illustrator is unverified.",
+    href: "/hero-illustration.webp", linkLabel: "View the hero portrait",
   },
   {
     name: "Shojumaru", category: "Display type",
@@ -44,30 +44,31 @@ const credits = [
 export default function CreditsPage() {
   return (
     <main id="main" className="credits-page">
-      <LiquidGlass className="hero-shell credits-shell" radius={49} refract={false} frost={16}>
+      <LiquidGlass className="hero-shell credits-shell" radius={49}>
         <SiteHeader credits />
         <div className="credits-layout">
-          <Entrance className="credits-copy">
+          <Entrance className="credits-copy" effect="fade" standalone>
             <h1>Credits</h1>
             <ul className="credits-list">
-              {credits.map((credit) => (
+              {credits.map((credit, index) => (
                 <li key={credit.name}>
-                  <div>
-                    <p className="credit-category">{credit.category}</p>
-                    <h2>{credit.name}</h2>
-                    <p>
-                      {credit.description}{" "}
-                      {credit.license && <a className="credit-license" href={credit.license.href}>{credit.license.name}</a>}
-                    </p>
-                  </div>
-                  <a className="credit-source" aria-label={credit.linkLabel} href={credit.href}>
-                    <ArrowUpRight size={19} weight="Filled" aria-hidden="true" />
-                  </a>
+                  <LiquidGlass radius={20}>
+                    <div className="credit-entry">
+                      <div>
+                        <p className="credit-category">{credit.category}</p>
+                        <h2>{credit.name}</h2>
+                        <p>{credit.description}</p>
+                      </div>
+                      <a className="credit-source" aria-label={credit.linkLabel} href={credit.href}>
+                        <AnimatedIcon name="arrowUpRight" size={19} delay={0.2 + index * 0.05} />
+                      </a>
+                    </div>
+                  </LiquidGlass>
                 </li>
               ))}
             </ul>
             <a className="license-link" href="/third-party-licenses.txt">
-              Read third-party licenses <ArrowUpRight size={14} weight="Filled" aria-hidden="true" />
+              Read third-party licenses <AnimatedIcon name="arrowUpRight" size={14} delay={0.45} />
             </a>
           </Entrance>
           <div className="credits-art" aria-hidden="true">

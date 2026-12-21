@@ -18,7 +18,7 @@ export type GlassTune = {
 
 export const PRESETS = {
   clear: { bend: 2, depth: 0.3, split: 0.6, frost: 0, tint: 4 },
-  liquid: { bend: 3.2, depth: 0.9, split: 1, frost: 2.5, tint: 14 },
+  liquid: { bend: 2.8, depth: 0.38, split: 0.7, frost: 1, tint: 6 },
   thick: { bend: 4.6, depth: 1.3, split: 1.6, frost: 4, tint: 22 },
 } satisfies Record<string, GlassTune>;
 

@@ -2,7 +2,7 @@
 
 import { Glass } from "glisse";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { useGlassTune } from "./glass-tune";
+import { useGlassTune, type GlassTune } from "./glass-tune";
 import "./liquid-glass.css";
 
 // Liquid glass, ported from Arcbar (tauri-src/components/LiquidGlass.tsx).
@@ -12,10 +12,7 @@ import "./liquid-glass.css";
 // doesn't need to: Glisse's lens is a backdrop-filter, so it bends whatever
 // the page really draws behind it, live.
 //
-// Layers, back to front: tint → Glisse lens (Snell's law over a squircle,
-// with chromatic dispersion at the rim) → content. The drop shadow sits on
-// the root, outside the clip, and deepens on hover. No outlines: no rim
-// highlight and no edge line (liquid-glass.css).
+// Layers, back to front: Glisse lens → tint and rim → content.
 //
 // How the glass is cut (bend, depth, split, frost, tint) comes from the
 // page's GlassTune (glass-tune.tsx), which the Tune menu edits.
@@ -32,6 +29,8 @@ export type LiquidGlassProps = {
   tint?: string;
   /** Own frost in px, in place of the tuned frost. */
   frost?: number;
+  /** Override the shared tuning for this surface. */
+  optics?: GlassTune;
   /** Bend the backdrop (default). False keeps frost and tint but no bending. */
   refract?: boolean;
   /** Lights up under the pointer and flexes on press, as a Glisse control does. */
@@ -48,11 +47,13 @@ export function LiquidGlass({
   style,
   tint,
   frost,
+  optics,
   refract = true,
   interactive = false,
   children,
 }: LiquidGlassProps) {
-  const tune = useGlassTune();
+  const sharedTune = useGlassTune();
+  const tune = optics ?? sharedTune;
 
   // Glisse reads bend, depth and split once, when it builds the lens's
   // map, so a change needs a new lens. Build it once the sliders rest.
@@ -67,7 +68,6 @@ export function LiquidGlass({
 
   // Frost and tint are plain CSS: they follow the sliders live.
   const lensStyle = {
-    borderRadius: radius,
     "--lg-blur": `${frost ?? tune.frost}px`,
     "--lg-glass-bend": bend,
     "--lg-glass-depth": depth,
